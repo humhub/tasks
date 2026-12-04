@@ -29,7 +29,7 @@ final class RemindStart extends AbstractTaskNotification
 
     protected function getMessageParams(): array
     {
-        $task = $this->sourceRecord;
+        $task = $this->getSubjectRecord();
 
         return parent::getMessageParams() + [
             'dateTime' => $task instanceof Task ? (string) $task->schedule->getFormattedStartDateTime() : '',
