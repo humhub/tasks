@@ -143,7 +143,7 @@ class TaskController extends AbstractTaskController
 
     public function actionTaskAssignedPicker($keyword = '')
     {
-        $query = $this->getSpace()->getMembershipUser();
+        $query = $this->getSpace()->getMembershipUser()->visible();
 
         return $this->asJson(UserPicker::filter([
             'query' => $query,
@@ -154,7 +154,7 @@ class TaskController extends AbstractTaskController
 
     public function actionTaskResponsiblePicker($keyword = '')
     {
-        $query = $this->getSpace()->getMembershipUser();
+        $query = $this->getSpace()->getMembershipUser()->visible();
 
         return $this->asJson(UserPicker::filter([
             'keyword' => $keyword,
