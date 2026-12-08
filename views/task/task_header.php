@@ -60,7 +60,7 @@ $participantStyle = 'display:inline-block;';
                         <?= TaskBadge::widget(['task' => $task]) ?>
 
                         <?php if ($task->content->isPublic()) : ?>
-                            <?= Badge::accent(Yii::t('SpaceModule.base', 'Public')) ?>
+                            <?= Badge::info(Yii::t('SpaceModule.base', 'Public')) ?>
                         <?php endif; ?>
                     </div>
                 </div>

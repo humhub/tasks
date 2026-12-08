@@ -1082,10 +1082,10 @@ class Task extends ContentActiveRecord
     {
         switch ($this->status) {
             case self::STATUS_PENDING:
-                $labels[] = Badge::light(Yii::t('TasksModule.base', 'Pending'))->icon('info-circle')->sortOrder(350);
+                $labels[] = Badge::neutral(Yii::t('TasksModule.base', 'Pending'))->icon('info-circle')->sortOrder(350);
                 break;
             case self::STATUS_IN_PROGRESS:
-                $labels[] = Badge::accent(Yii::t('TasksModule.base', 'In Progress'))->icon('edit')->sortOrder(350);
+                $labels[] = Badge::info(Yii::t('TasksModule.base', 'In Progress'))->icon('edit')->sortOrder(350);
                 break;
             case self::STATUS_PENDING_REVIEW:
                 $labels[] = Badge::warning(Yii::t('TasksModule.base', 'Pending Review'))->icon('alert-triangle')->sortOrder(350);

@@ -3,6 +3,7 @@ Changelog
 
 1.11.0 (Unreleased)
 -------------------
+- Enh: Badges by meaning of the core 1.20: "In Progress" and "Public" are info, "Pending" is neutral (humhub/humhub#8894)
 - Enh: The acceptance tests find the state badge of a task independently of its colour (humhub/humhub#8880)
 - Fix: The pickers for assigned and responsible users apply the user visibility rules of the core, e.g. "Invisible" users are hidden (humhub/humhub#8811)
 - Enh: Cards instead of Bootstrap 3 panels, "Your tasks" as `SidebarCard`, sizes in rem and the text styles of the core 1.20 (humhub/humhub#8777)
