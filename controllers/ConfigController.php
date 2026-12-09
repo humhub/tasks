@@ -10,7 +10,6 @@
 namespace humhub\modules\tasks\controllers;
 
 use humhub\modules\admin\components\Controller;
-use humhub\modules\admin\permissions\ManageModules;
 use humhub\modules\tasks\models\SnippetModuleSettings;
 use Yii;
 
@@ -19,14 +18,6 @@ use Yii;
  */
 class ConfigController extends Controller
 {
-    /**
-     * @inheritdoc
-     */
-    protected function getAccessRules()
-    {
-        return [['permissions' => ManageModules::class]];
-    }
-
     /**
      * Configuration action for system admins.
      */

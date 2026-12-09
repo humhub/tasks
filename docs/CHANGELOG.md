@@ -21,6 +21,10 @@ Changelog
 - Fix: A mention in a new task sends the mention only, the description is processed while the task is saved (humhub/humhub#8788)
 - Fix #347: Task start and end reminders showed an empty date in the notification text (humhub/tasks#347)
 
+1.10.5 (Unreleased)
+-------------------
+- Fix #352: Use the Manage Settings permission for module configuration to match the Configure button
+
 1.10.4 (November 10, 2026)
 --------------------------
 - Fix: Encode task list title in task search results
