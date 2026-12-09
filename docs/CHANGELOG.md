@@ -1,6 +1,10 @@
 Changelog
 =========
 
+1.10.5 (Unreleased)
+-------------------
+- Fix #352: Use the Manage Settings permission for module configuration to match the Configure button
+
 1.10.4 (November 10, 2026)
 --------------------------
 - Fix: Encode task list title in task search results
