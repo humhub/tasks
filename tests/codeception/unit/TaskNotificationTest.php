@@ -9,8 +9,10 @@
 
 namespace humhub\modules\tasks\tests\codeception\unit;
 
+use humhub\modules\content\notifications\ContentCreatedNotification;
 use humhub\modules\notification\components\NotificationManager;
 use humhub\modules\notification\models\Notification;
+use humhub\modules\notification\services\NotificationSettingsService;
 use humhub\modules\space\models\Space;
 use humhub\modules\tasks\models\Task;
 use humhub\modules\tasks\notifications\AddResponsibleNotification;
@@ -19,10 +21,45 @@ use humhub\modules\tasks\notifications\RemindStart;
 use humhub\modules\tasks\notifications\ReviewRejectedNotification;
 use humhub\modules\tasks\notifications\TaskResetNotification;
 use humhub\modules\user\models\User;
+use humhub\modules\user\notifications\MentionedNotification;
 use tasks\TaskTestCase;
+use Yii;
 
 class TaskNotificationTest extends TaskTestCase
 {
+    public function testNewTaskPrioritizesAssignmentAndFallsBackWhenDisabled(): void
+    {
+        $this->becomeUser('User2');
+        $assignee = User::findOne(1); // Follows Space 2 with new-content notifications enabled.
+        $space = Space::findOne(2);
+        $mention = '[](mention:' . $assignee->guid . ')';
+
+        foreach ([true, false] as $enabled) {
+            $settings = new NotificationSettingsService($assignee);
+            foreach (Yii::$app->notification->getTargets($assignee) as $target) {
+                $settings->setCategory($target, AssignedNotification::category(), $enabled);
+            }
+
+            foreach (['No mention' => ContentCreatedNotification::class, $mention => MentionedNotification::class] as $description => $fallback) {
+                $task = $this->createTask($space, 'Task with assignee', null, [
+                    'scenario' => Task::SCENARIO_EDIT,
+                    'description' => $description,
+                    'assignedUsers' => [$assignee->guid],
+                    'responsibleUsers' => [$assignee->guid],
+                ]);
+                $this->assertTaskPublicationNotifications($task, $assignee, $enabled ? AssignedNotification::class : $fallback);
+            }
+        }
+    }
+
+    private function assertTaskPublicationNotifications(Task $task, User $recipient, string $class): void
+    {
+        $this->assertSame([$class], Notification::find()
+            ->select('class')
+            ->where(['content_id' => $task->content->id, 'user_id' => $recipient->id])
+            ->column());
+    }
+
     public function testRejectReviewNotification()
     {
         $this->becomeUser('User1');
