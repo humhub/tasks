@@ -15,6 +15,7 @@ use humhub\modules\content\components\ContentActiveRecord;
 use humhub\modules\content\components\ContentContainerActiveRecord;
 use humhub\modules\content\components\ContentContainerPermissionManager;
 use humhub\modules\content\widgets\richtext\RichText;
+use humhub\modules\notification\components\NotificationSet;
 use humhub\modules\tasks\notifications\AbstractTaskNotification;
 use humhub\modules\tasks\notifications\AddResponsibleNotification;
 use humhub\modules\tasks\notifications\AssignedNotification;
@@ -482,7 +483,7 @@ class Task extends ContentActiveRecord
                         /** @var $taskUser TaskUser */
                         => $taskUser->user_id === $user->id && $taskUser->user_type === Task::USER_ASSIGNED);
 
-                    $this->addTaskAssigned($guid, empty($oldAssigned));
+                    $this->addTaskAssigned($guid, !$insert && empty($oldAssigned));
                 }
             }
 
@@ -498,7 +499,7 @@ class Task extends ContentActiveRecord
                         /** @var $taskUser TaskUser */
                         => $taskUser->user_id === $user->id && $taskUser->user_type === Task::USER_RESPONSIBLE);
 
-                    $this->addTaskResponsible($guid, empty($oldResponsible));
+                    $this->addTaskResponsible($guid, !$insert && empty($oldResponsible));
                 }
             }
 
@@ -512,6 +513,12 @@ class Task extends ContentActiveRecord
         if ($this->list && $this->list->addition) {
             $this->list->addition->updateAttributes(['updated_at' => date('Y-m-d G:i:s')]);
         }
+    }
+
+    public function addNewContentNotifications(NotificationSet $set): void
+    {
+        $set->add(AssignedNotification::class, $this->getAssignedTaskUsers()->select('user_id')->column());
+        $set->add(AddResponsibleNotification::class, $this->getTaskResponsible()->select('user_id')->column());
     }
 
     /**

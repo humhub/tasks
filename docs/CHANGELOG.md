@@ -20,6 +20,7 @@ Changelog
 - Enh: Tabler icons, new namespaces of `Icon`, form widgets, `MenuLink` and stream classes, `--hh-accent-fg` as text colour
 - Fix: A mention in a new task sends the mention only, the description is processed while the task is saved (humhub/humhub#8788)
 - Fix #347: Task start and end reminders showed an empty date in the notification text (humhub/tasks#347)
+- Fix #353: Prioritize task assignment over mention and new-content notifications when a task is first published.
 
 1.10.5 (Unreleased)
 -------------------
