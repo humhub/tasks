@@ -503,7 +503,7 @@
   padding: 0.5rem 0;
   margin: 0 -0.5rem;
 }
-.task-list-items .task-list-item .task-list-task-title-bar .ti.ti-arrows-move, .task-list-items .task-list-item .task-list-task-title-bar .ti.ti-dots-vertical {
+.task-list-items .task-list-item .task-list-task-title-bar .ti.ti-arrows-move {
   color: var(--hh-accent-fg);
 }
 .task-list-items .task-list-item .task-list-task-title-bar .toggleTaskDetails {
@@ -583,13 +583,6 @@
   border-right: 1px solid var(--bs-secondary-bg);
   padding-right: 0.5rem;
 }
-.task-controls .dropdown-toggle {
-  width: 20px;
-  padding: 0;
-  display: inline-block;
-  text-align: center;
-  box-shadow: none;
-}
 
 .task-controls.end {
   font-size: var(--hh-font-size-meta);
@@ -604,6 +597,10 @@
 .task-controls .ti {
   font-size: var(--bs-body-font-size);
   margin-top: 0.25rem;
+}
+
+.task-controls .preferences .btn > .ti {
+  margin-top: 0;
 }
 
 .task-controls a {
